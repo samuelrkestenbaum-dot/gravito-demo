@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "proof_id": "proof_1738400000_blocked_demo",
+  "generated_at": "2026-02-01T10:00:00.000Z",
+  "decision": "BLOCKED",
+  "github_context": {
+    "repository": "your-org/gravito-demo",
+    "run_id": "12345678901",
+    "sha": "abc123def456789",
+    "ref": "refs/pull/1/merge",
+    "actor": "developer",
+    "workflow": "Gravito Review Gate"
+  },
+  "gate_config": {
+    "surface": "website",
+    "pack": "default",
+    "threshold": 75,
+    "fail_on_block": true
+  },
+  "summary": {
+    "total_artifacts": 1,
+    "passed": 0,
+    "blocked": 1,
+    "warned": 0,
+    "average_score": 55
+  },
+  "decision_trace": {
+    "reason": "1 artifact(s) scored below threshold 75",
+    "conditions": [
+      {
+        "name": "blocked_count",
+        "expected": "0",
+        "actual": "1",
+        "passed": false
+      },
+      {
+        "name": "average_score",
+        "expected": ">= 75",
+        "actual": "55",
+        "passed": false
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "content/landing-page.md",
+      "score": 55,
+      "status": "blocked",
+      "issues": [
+        {
+          "rubric_id": "proof_coverage",
+          "severity": "high",
+          "message": "No social proof or testimonials found. Add customer quotes, logos, or metrics.",
+          "line_start": 1,
+          "line_end": 15
+        },
+        {
+          "rubric_id": "cta_hierarchy",
+          "severity": "medium",
+          "message": "Single weak CTA 'Click here to learn more' lacks urgency and specificity.",
+          "line_start": 12,
+          "line_end": 12
+        },
+        {
+          "rubric_id": "value_prop_clarity",
+          "severity": "high",
+          "message": "Value proposition 'help businesses do things better with AI' is vague. Specify outcomes.",
+          "line_start": 3,
+          "line_end": 3
+        },
+        {
+          "rubric_id": "objection_handling",
+          "severity": "medium",
+          "message": "No FAQ or objection handling section. Address common concerns.",
+          "line_start": 1,
+          "line_end": 15
+        }
+      ],
+      "patches": [
+        {
+          "id": "patch_001",
+          "description": "Add social proof section",
+          "auto_applicable": true,
+          "diff": "--- a/content/landing-page.md\n+++ b/content/landing-page.md\n@@ -1,4 +1,6 @@\n # Welcome to Our Product\n \n+> Used by 500+ engineering teams at companies like Stripe, Notion, and Linear.\n+\n We help businesses do things better with AI."
+        },
+        {
+          "id": "patch_002",
+          "description": "Improve CTA with specific action",
+          "auto_applicable": true,
+          "diff": "--- a/content/landing-page.md\n+++ b/content/landing-page.md\n@@ -10,4 +10,5 @@\n ## Get Started\n \n-Click here to learn more.\n+<a href=\"/signup\">Start Free →</a>\n+<a href=\"/docs\">Read the Docs</a>"
+        }
+      ]
+    }
+  ],
+  "content_hash": "sha256:a1b2c3d4e5f6789012345678901234567890abcdef",
+  "signature": "hmac-sha256:demo_signature_for_example_purposes"
+}

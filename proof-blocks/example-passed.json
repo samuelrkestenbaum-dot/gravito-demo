@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "proof_id": "proof_1738400100_passed_demo",
+  "generated_at": "2026-02-01T10:01:40.000Z",
+  "decision": "PASS",
+  "github_context": {
+    "repository": "your-org/gravito-demo",
+    "run_id": "12345678902",
+    "sha": "def456abc789012",
+    "ref": "refs/pull/1/merge",
+    "actor": "developer",
+    "workflow": "Gravito Review Gate"
+  },
+  "gate_config": {
+    "surface": "website",
+    "pack": "default",
+    "threshold": 75,
+    "fail_on_block": true
+  },
+  "summary": {
+    "total_artifacts": 1,
+    "passed": 1,
+    "blocked": 0,
+    "warned": 0,
+    "average_score": 88
+  },
+  "decision_trace": {
+    "reason": "All 1 artifact(s) passed threshold 75",
+    "conditions": [
+      {
+        "name": "blocked_count",
+        "expected": "0",
+        "actual": "0",
+        "passed": true
+      },
+      {
+        "name": "average_score",
+        "expected": ">= 75",
+        "actual": "88",
+        "passed": true
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "content/landing-page-fixed.md",
+      "score": 88,
+      "status": "passed",
+      "issues": [],
+      "patches": [],
+      "rubric_scores": {
+        "proof_coverage": 95,
+        "cta_hierarchy": 90,
+        "value_prop_clarity": 85,
+        "objection_handling": 88,
+        "identity_coherence": 82,
+        "urgency_balance": 85
+      }
+    }
+  ],
+  "content_hash": "sha256:f6e5d4c3b2a1098765432109876543210fedcba98",
+  "signature": "hmac-sha256:demo_signature_for_example_purposes"
+}
